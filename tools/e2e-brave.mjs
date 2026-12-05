@@ -72,6 +72,21 @@ try {
   check('left-only file -> mono, ears equal (bridge injected on sound, settings applied)',
     left.length === 1 && left[0].mono && left[0].outL === left[0].outR, left);
 
+  // pausing keeps mono; a different file in the same player starts fresh
+  await s.evaluate(`document.getElementById('el').pause()`);
+  await wait(3000);
+  const paused = await s.evaluate(snap);
+  await s.evaluate(`document.getElementById('el').play()`);
+  await wait(300);
+  const resumed = await s.evaluate(snap);
+  check('pause 3 s keeps mono, resumes in mono', paused[0].mono && resumed[0].mono, { paused, resumed });
+  await s.evaluate(`(() => { const el = document.getElementById('el'); el.src = 'tones/center.wav'; el.play(); })()`);
+  await wait(700);
+  const next = await s.evaluate(snap);
+  check('a stereo file next in the same player plays stereo at once', !next[0].mono && next[0].label.includes('center'), next);
+  await s.evaluate(`document.querySelector('[data-file="left.wav"]').click()`);
+  await wait(2500);
+
   // per-site setting through chrome.storage -> bridge -> hook
   const swS = session(sw.webSocketDebuggerUrl);
   await swS.evaluate(`chrome.storage.sync.set({ sites: { localhost: 'stereo' } })`);

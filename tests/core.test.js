@@ -54,16 +54,21 @@ test('two voices panned apart (ping-pong) switches and stays mono', () => {
   assert.strictEqual(d.mono, true);
 });
 
-test('a short gap keeps mono; sound stopping for 2 s resets to stereo', () => {
+test('by default quiet never resets: long gaps keep mono, no blip when sound resumes', () => {
   const d = core.createDetector();
   feed(d, -12, -120, 1.5);
-  assert.strictEqual(feed(d, -90, -120, 1.5), true, '1.5 s gap between words: still mono');
-  assert.strictEqual(feed(d, -12, -120, 0.2), true, 'speech resumes in mono, no blip');
-  assert.strictEqual(feed(d, -90, -120, 2.1), false, 'stopped for 2 s: stereo');
-  assert.strictEqual(feed(d, -12, -120, 0.5), false, 'next one-sided sound needs the trigger time again');
-  assert.strictEqual(feed(d, -12, -120, 0.6), true);
+  assert.strictEqual(feed(d, -90, -120, 30), true, '30 s of quiet: still mono');
+  assert.strictEqual(feed(d, -12, -120, 0.2), true, 'resumes in mono straight away');
   const s = core.createDetector();
   assert.strictEqual(feed(s, -70, -120, 30), false, 'quiet never triggers');
+});
+
+test('stopSec, when set, resets to stereo after that much quiet', () => {
+  const d = core.createDetector({ stopSec: 2 });
+  feed(d, -12, -120, 1.5);
+  assert.strictEqual(feed(d, -90, -120, 1.5), true, 'under 2 s: still mono');
+  feed(d, -12, -120, 0.2);
+  assert.strictEqual(feed(d, -90, -120, 2.1), false, 'quiet 2 s: stereo');
 });
 
 test('default: back to stereo after 2 s of steady balanced sound', () => {

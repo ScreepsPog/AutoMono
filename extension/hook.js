@@ -150,7 +150,12 @@
     origConnect.call(src, chain.input);
     origConnect.call(chain.output, elCtx.destination);
     idleSince = performance.now();
-    elHooks.set(el, addHook('element', describe(el), chain, { el: new WeakRef(el) }));
+    const h = addHook('element', describe(el), chain, { el: new WeakRef(el) });
+    elHooks.set(el, h);
+    // A new video or track in the same player starts in stereo; pausing keeps whatever it was.
+    const fresh = () => { if (!h.handedOff) { h.chain.reset(); modesChanged(); } };
+    el.addEventListener('emptied', fresh);
+    el.addEventListener('loadstart', fresh);
   }
 
   function flushWaiting() {
@@ -247,9 +252,7 @@
         h.active = h.ctx.state === 'running';
       }
       if (h.handedOff) continue;
-      if (h.active) { h.chain.tick(dt); ticking = true; }
-      else if (h.wasActive) h.chain.reset(); // stopped: next playback starts in stereo
-      h.wasActive = h.active;
+      if (h.active) { h.chain.tick(dt); ticking = true; } // paused: keeps its mode for when it resumes
     }
     let ctxAwake = false;
     if (elCtx && elCtx.state === 'running') {

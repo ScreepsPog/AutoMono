@@ -23,7 +23,8 @@ and back to stereo when it's balanced again.
   (another site's media files, DRM video). It captures the tab's whole sound and plays it back through the same mono mix.
 - **Sensitivity**: how much louder one side must be (default 18 dB), how long before switching (1 s),
   and how long the sound must stay steadily balanced before going back to stereo (2 s, or never).
-  When the sound stops (paused, ended, muted, or quiet for 2 s) it resets to stereo, so the next sound starts untouched.
+  Pausing or a quiet stretch keeps the current mode, so a one-ear video stays fixed when you resume it.
+  A new video or track in the same player starts in stereo, so a normal one plays as intended straight away.
 
 ## How it stays light
 

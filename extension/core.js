@@ -12,7 +12,7 @@
     triggerSec: 1,   // one-sided for this long -> switch to mono
     revertSec: 2,    // steadily balanced for this long -> back to stereo (0 = stay mono)
     silenceDb: -55,  // louder side below this = quiet
-    stopSec: 2,      // quiet for this long = the sound has stopped -> reset to stereo
+    stopSec: 0,      // quiet for this long -> reset to stereo (0 = never: pauses and gaps keep mono)
   });
 
   const FLOOR_DB = -120;
@@ -55,9 +55,9 @@
       // lDb/rDb: current level of each side; dt: seconds since the last update. Returns mono or not.
       update(lDb, rDb, dt) {
         if (Math.max(lDb, rDb) < o.silenceDb) {
-          // short gaps (between words) change nothing; a real stop resets to stereo
+          // quiet changes nothing, unless stopSec is set
           quiet += dt;
-          if (quiet >= o.stopSec) reset();
+          if (o.stopSec > 0 && quiet >= o.stopSec) reset();
           return mono;
         }
         quiet = 0;
