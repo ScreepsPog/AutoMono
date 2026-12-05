@@ -1,0 +1,92 @@
+/* Light or dark follows the system (or Brave's own appearance setting, if set). */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1a202c;
+  --muted: #5f6b7a;
+  --line: #e2e6eb;
+  --panel: #f4f6f8;
+  --seg: #f1f3f6;
+  --seg-on: #ffffff;
+  --accent: #2f855a;
+  --accent-hover: #22643f;
+  --accent-soft: #e8f4ed;
+  --track: #dde2e8;
+  --bar: #8a95a3;
+  --off: #b8c0ca;
+  --warn: #9a6512;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1e23;
+    --fg: #e5e7eb;
+    --muted: #a0aab6;
+    --line: #2f343c;
+    --panel: #23272e;
+    --seg: #23272e;
+    --seg-on: #3a414b;
+    --accent: #48bb78;
+    --accent-hover: #68d391;
+    --accent-soft: #1d3327;
+    --track: #343a43;
+    --bar: #7d8794;
+    --off: #4a515b;
+    --warn: #ecc94b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 300px;
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font: 13px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+button { font: inherit; color: inherit; }
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 15px; font-weight: 600; margin: 0; }
+
+.switch { position: relative; width: 44px; height: 26px; border-radius: 13px; border: 0; padding: 0; cursor: pointer; background: var(--off); transition: background 0.15s; }
+.switch span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform 0.15s; }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"] span { transform: translateX(18px); }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.status { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 9px; background: var(--panel); }
+.status.is-mono { background: var(--accent-soft); }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.state { font-size: 22px; font-weight: 700; }
+.status.is-mono .state { color: var(--accent); }
+.status.is-off .state { color: var(--muted); }
+.why, .sub, .more { font-size: 12px; color: var(--muted); }
+.meters { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 5px 8px; align-items: center; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--bar); transition: width 0.15s linear; }
+.status.is-mono .bar i { background: var(--accent); }
+.more { margin-top: 4px; }
+
+.mode { display: flex; flex-direction: column; gap: 6px; }
+.mode.is-off { opacity: 0.45; pointer-events: none; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--seg); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+.seg button { border: 0; border-radius: 7px; height: 34px; padding: 0; cursor: pointer; background: transparent; }
+.seg button[aria-checked="true"] { background: var(--seg-on); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seg button:disabled { cursor: default; }
+
+.warn { margin: 0; font-size: 12px; color: var(--warn); }
+
+.sens { display: flex; flex-direction: column; gap: 8px; }
+.sens[hidden] { display: none; }
+.sens label { font-size: 12px; }
+.sens input { width: 100%; accent-color: var(--accent); }
+output { font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding-top: 10px; display: flex; justify-content: space-between; }
+.link { border: 0; background: none; padding: 0; cursor: pointer; font-size: 12px; color: var(--accent); }
+.link:hover { color: var(--accent-hover); text-decoration: underline; }
+.link:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+.link.on { font-weight: 600; }

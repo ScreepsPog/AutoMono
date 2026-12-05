@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Mono test page</title>
+<link rel="stylesheet" href="test.css">
+<script src="readout.js"></script>
+</head>
+<body>
+  <h1>Auto Mono test page</h1>
+  <p class="lead">Use headphones. Each test plays a soft chord; the table shows what the extension measures going in and what reaches your ears. The popup shows the same thing.</p>
+
+  <section id="readout"></section>
+
+  <section>
+    <h2>1. Audio file on this site</h2>
+    <button data-file="left.wav">Left ear only</button>
+    <button data-file="right.wav">Right ear only</button>
+    <button data-file="center.wav">Both ears</button>
+    <button data-file="pingpong.wav">Two voices panned apart</button>
+    <button data-file="left-then-center.wav">Left, then both</button>
+    <button id="elStop">Stop</button>
+    <audio id="el" controls loop></audio>
+    <p class="expect">Expect: one-ear files switch to mono within about a second, and Out L / Out R match. “Both ears” stays stereo.
+      “Left, then both” goes mono, then back to stereo about 2 s after the sound becomes balanced. Pausing anything resets it to stereo.</p>
+  </section>
+
+  <section>
+    <h2>2. Web Audio (games, players that build their own sound)</h2>
+    <button data-pan="-1">Start, left</button>
+    <button data-pan="0">Center</button>
+    <button data-pan="1">Right</button>
+    <button id="waStop">Stop</button>
+    <p class="expect">Expect: hard left or right turns mono; after moving to center it returns to stereo about 2 s later.</p>
+  </section>
+
+  <section>
+    <h2>3. Audio file from another site</h2>
+    <button id="xoPlay">Left ear only, from <span id="otherOrigin"></span></button>
+    <button id="xoStop">Stop</button>
+    <audio id="xo" controls loop></audio>
+    <p class="expect">Expect: no mono, and a note that a source was left untouched. Browsers don't let a page's own code read another site's media without permission, so Auto Mono leaves it alone instead of silencing it. The popup's “capture” button fixes this case.</p>
+  </section>
+
+  <section>
+    <h2>4. Frame from another site</h2>
+    <p class="expect">Expect: the frame shows its own readout; its left-only sound turns mono like test 2.</p>
+    <iframe id="frame" title="Cross-origin frame test"></iframe>
+  </section>
+
+  <script src="test.js"></script>
+</body>
+</html>

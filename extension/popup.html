@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Auto Mono</h1>
+    <button type="button" class="switch" id="enabled" role="switch" aria-checked="true" aria-label="Auto Mono on or off"><span></span></button>
+  </header>
+
+  <section class="status" id="status" aria-live="polite">
+    <div class="label">Playing now</div>
+    <div class="state" id="state">Waiting</div>
+    <div class="why" id="why">Nothing playing on this tab.</div>
+    <div class="meters">
+      <span>Left in</span><div class="bar"><i id="barL"></i></div>
+      <span>Right in</span><div class="bar"><i id="barR"></i></div>
+      <span>You hear</span><div class="bar"><i id="barOut"></i></div>
+    </div>
+    <div class="more" id="more" hidden></div>
+  </section>
+
+  <section class="mode" id="modeBlock">
+    <div class="sub" id="modeLabel">Mode on this site</div>
+    <div class="seg" id="mode" role="radiogroup" aria-label="Mode on this site">
+      <button type="button" role="radio" data-mode="auto">Auto</button>
+      <button type="button" role="radio" data-mode="mono">Mono</button>
+      <button type="button" role="radio" data-mode="stereo">Stereo</button>
+    </div>
+    <div class="sub" id="modeHint"></div>
+  </section>
+
+  <p class="warn" id="skipped" hidden></p>
+
+  <section class="sens" id="sens" hidden>
+    <label>One side louder by <output id="imbalanceOut"></output> dB
+      <input type="range" id="imbalanceDb" min="8" max="40" step="1"></label>
+    <label>for <output id="triggerOut"></output> s before switching to mono
+      <input type="range" id="triggerSec" min="0.3" max="5" step="0.1"></label>
+    <label>Back to stereo after <output id="revertOut"></output> of steady balanced sound
+      <input type="range" id="revertSec" min="0" max="30" step="0.5"></label>
+  </section>
+
+  <footer>
+    <button type="button" class="link" id="sensBtn" aria-expanded="false" aria-controls="sens">Sensitivity…</button>
+    <button type="button" class="link" id="capture">Capture this tab</button>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

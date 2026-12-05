@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Mono frame test</title>
+<link rel="stylesheet" href="test.css">
+<style>body { padding: 8px 12px; } section { margin: 0 0 8px; }</style>
+<script src="readout.js"></script>
+</head>
+<body>
+  <section id="readout"></section>
+  <button id="go">Play left-only (Web Audio, inside this frame)</button>
+  <button id="stop">Stop</button>
+  <span class="muted">Frame origin: <script>document.write(location.origin)</script></span>
+  <script>
+    let ctx, osc;
+    document.getElementById('go').addEventListener('click', () => {
+      ctx = ctx || new AudioContext();
+      ctx.resume();
+      if (osc) return;
+      const pan = new StereoPannerNode(ctx, { pan: -1 });
+      const g = new GainNode(ctx, { gain: 0.08 });
+      osc = new OscillatorNode(ctx, { type: 'triangle', frequency: 330 });
+      osc.connect(g).connect(pan).connect(ctx.destination);
+      osc.start();
+    });
+    document.getElementById('stop').addEventListener('click', () => { if (osc) { osc.stop(); osc = null; } });
+  </script>
+</body>
+</html>
