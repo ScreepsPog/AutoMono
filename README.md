@@ -1,9 +1,16 @@
 # Auto Mono
 
-A Brave/Chrome extension that switches a page's sound to mono when it only comes out of one ear,
-and back to stereo when it's balanced again.
+Ever watched a video where the voice only comes through one headphone? Auto Mono sends it to both ears, then switches back to stereo when the sound balances out. It runs in Brave and Chrome.
 
-![The menu, light and dark](docs/menu-light.png) ![](docs/menu-dark.png)
+<p align="center">
+  <img src="docs/menu-light.png" width="42%" alt="Light menu showing sound entering on the left channel only and playing in both ears">
+  &nbsp;
+  <img src="docs/menu-dark.png" width="42%" alt="Dark menu with Auto selected and the per-site Mono and Stereo overrides">
+</p>
+
+**Read the meters.** In this example, **Left in** has a signal and **Right in** is silent. The two matching bars under **You hear** show what reaches your headphones.
+
+[Install](#install-brave) · [Controls and shortcuts](#using-it) · [Try the test page](#test)
 
 ## Install (Brave)
 
